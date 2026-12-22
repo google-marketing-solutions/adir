@@ -42,7 +42,7 @@ export class GoogleAdsApi implements GoogleAdsApiInterface {
       },
     };
     this._basePath =
-      'https://googleads.googleapis.com/v20/customers/' + this._customerId;
+      'https://googleads.googleapis.com/v26/customers/' + this._customerId;
   }
 
   _getResult(httpResponse: GoogleAppsScript.URL_Fetch.HTTPResponse) {
@@ -72,10 +72,9 @@ export class GoogleAdsApi implements GoogleAdsApiInterface {
   post(path: string, request: any, nextPageToken?: string) {
     const options = this._commonOptions;
     options.method = 'post';
-    options.payload = JSON.stringify(request);
-    if (nextPageToken) {
-      options.pageToken = nextPageToken;
-    }
+    options.payload = JSON.stringify(
+      nextPageToken ? { ...request, pageToken: nextPageToken } : request
+    );
     return this._getResult(UrlFetchApp.fetch(this._basePath + path, options));
   }
 
